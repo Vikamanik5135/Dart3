@@ -1,0 +1,74 @@
+import 'dart:io';
+import 'dart:math';
+
+enum Mood {
+  excited('взволнованный', '\u{1F60E}', 9),
+  happy('счастливый', '\u{1F603}', 8),
+  calm('спокойный', '\u{1F60A}', 7),
+  energetic('энергичный', '\u{1F4AA}', 10),
+  thoughtful('задумчивый', '\u{1F914}', 6);
+
+  final String description;
+  final String emoji;
+  final int energy;
+
+  const Mood(this.description, this.emoji, this.energy);
+
+  static Mood getRandom() {
+    final random = Random();
+    return values[random.nextInt(values.length)];
+  }
+}
+
+void main() {
+  // Запрос имени
+  print('Введите ваше имя:');
+    String name = stdin.readLineSync() ?? 'Гость';
+
+  print('\nГенерируем случайное настроение...\n');
+
+  // Генерация случайного настроения
+  final mood = Mood.getRandom();
+
+  // Вывод результата
+  print('Привет, $name! Твое настроение: ${mood.emoji} ${mood.description} (энергия: ${mood.energy}/10)');
+
+  // Вывод юникода эмодзи
+  final unicode = mood.emoji.runes.first;
+  print('\nЮникод вашего эмодзи: U+${unicode.toRadixString(16).toUpperCase()}');
+
+  // Запрос на анализ сложных эмодзи
+  print('\nХотите просмотреть сложные эмодзи? (да/нет):');
+    String answer = stdin.readLineSync()?.toLowerCase() ?? '';
+
+  if (answer == 'Yes' || answer == 'yes') {
+    print('\nВведите комбинацию эмодзи:');
+    final complexEmoji = stdin.readLineSync() ?? '';
+
+    if (complexEmoji.isNotEmpty) {
+      // Анализ строки
+      print('\nАнализ строки "$complexEmoji":');
+      print('- 16-битных единиц: ${complexEmoji.length}');
+      print('- Кодовых точек: ${complexEmoji.runes.length}');
+      print('- Реальных символов: ${complexEmoji.runes.length}');
+
+      // Подробный вывод юникода
+      print('\nПодробный вывод юникода:');
+      
+      int i = 1;
+      for (final rune in complexEmoji.runes) {
+        print('Символ $i: ${String.fromCharCode(rune)} → U+${rune.toRadixString(16).toUpperCase()}');
+        i++;
+      }
+    } else {
+      print('Вы не ввели эмодзи.');
+    }
+  } else if (answer == 'нет' || answer == 'н') {
+    // Если пользователь ответил "нет", ничего не делаем, просто идем к завершению
+    print('');
+  } else {
+    print('\nНекорректный ввод. Пропускаем анализ эмодзи.');
+  }
+
+  print('\nСпасибо, приходите снова!');
+}
